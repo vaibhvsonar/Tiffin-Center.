@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Mess - Tiffin Finder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #ff5f6d;
+            box-shadow: 0 0 0 3px rgba(255,95,109,0.15);
+            outline: none;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,95,109,0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Mess</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- IMPORTANT: enctype added -->
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Mess Name</label>
+        <input type="text" name="mess_name" required>
+
+        <label>Mess Type</label>
+        <input type="text" name="mess_type" required placeholder="Veg, Non-Veg, Both">
+
+        <label>Monthly Price</label>
+        <input type="number" name="price" required step="1">
+
+        <label>Mess Address</label>
+        <textarea name="address" required rows="3"></textarea>
+
+        <label>Upload Mess Image</label>
+        <input type="file" name="mess_image" accept="image/*" required>
+
+        <button class="btn" type="submit">Create Mess</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

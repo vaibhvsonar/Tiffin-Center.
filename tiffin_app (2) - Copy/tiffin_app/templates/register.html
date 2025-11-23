@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Account Type - Tiffin Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .register-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+        }
+        .register-header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .role-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .role-btn {
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .role-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(255, 95, 109, 0.3);
+        }
+        .back-home {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-home:hover {
+            color: #ff5f6d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+        <a href="/" class="back-home">← Back to Home</a>
+
+        <div class="register-header">
+            <h1>Create an Account</h1>
+            <p>Select your account type to continue</p>
+        </div>
+
+        <div class="role-box">
+            <a href="/user/register" class="role-btn">Register as New User</a>
+            <a href="/owner/register" class="role-btn">Register as Mess Owner</a>
+            <a href="/admin/login" class="role-btn">Administrator Login</a>
+            <div style="text-align:center; margin-top:20px;"></div>
+
+        </div>
+    </div>
+</body>
+</html>

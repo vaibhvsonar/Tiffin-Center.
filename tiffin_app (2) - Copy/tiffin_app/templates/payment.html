@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Order #{{ order.id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .payment-summary {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .total {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ff5f6d;
+            border-top: 2px solid #e0e0e0;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        .payment-methods {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .payment-method {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .payment-method:hover {
+            border-color: #ff5f6d;
+            background: #fff5f7;
+        }
+        .payment-method input[type="radio"] {
+            margin-right: 10px;
+        }
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-pay:hover {
+            opacity: 0.9;
+        }
+        .demo-note {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h1>Complete Payment</h1>
+        
+        <div class="demo-note">
+            <strong>Demo Mode:</strong> This is a demonstration. No real payment will be processed.
+        </div>
+        
+        <div class="payment-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Order ID:</span>
+                <span>#{{ order.id }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Mess:</span>
+                <span>{{ order.mess_name }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Item:</span>
+                <span>{{ order.item }} (x{{ order.quantity }})</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total Amount:</span>
+                <span>₹{{ order.total_price }}</span>
+            </div>
+        </div>
+        
+        <form method="POST" action="/payment/confirm/{{ order.id }}">
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+            
+            <h3>{% if payment_gateway %}Selected Payment Method{% else %}Select Payment Method{% endif %}</h3>
+            <div class="payment-methods">
+                {% if payment_gateway == 'card' %}
+                <div class="payment-method" style="border-color: #ff5f6d; background: #fff5f7;">
+                    <input type="radio" name="payment_gateway" value="card" id="card" checked required>
+                    <label for="card">💳 Credit/Debit Card (Selected)</label>
+                </div>
+                {% elif payment_gateway == 'upi' %}
+                <div class="payment-method" style="border-color: #ff5f6d; background: #fff5f7;">
+                    <input type="radio" name="payment_gateway" value="upi" id="upi" checked required>
+                    <label for="upi">📱 UPI (Selected)</label>
+                </div>
+                {% elif payment_gateway == 'wallet' %}
+                <div class="payment-method" style="border-color: #ff5f6d; background: #fff5f7;">
+                    <input type="radio" name="payment_gateway" value="wallet" id="wallet" checked required>
+                    <label for="wallet">💼 Digital Wallet (Selected)</label>
+                </div>
+                {% elif payment_gateway == 'netbanking' %}
+                <div class="payment-method" style="border-color: #ff5f6d; background: #fff5f7;">
+                    <input type="radio" name="payment_gateway" value="netbanking" id="netbanking" checked required>
+                    <label for="netbanking">🏦 Net Banking (Selected)</label>
+                </div>
+                {% else %}
+                <div class="payment-method">
+                    <input type="radio" name="payment_gateway" value="card" id="card" checked required>
+                    <label for="card">💳 Credit/Debit Card</label>
+                </div>
+                <div class="payment-method">
+                    <input type="radio" name="payment_gateway" value="upi" id="upi">
+                    <label for="upi">📱 UPI</label>
+                </div>
+                <div class="payment-method">
+                    <input type="radio" name="payment_gateway" value="wallet" id="wallet">
+                    <label for="wallet">💼 Digital Wallet</label>
+                </div>
+                <div class="payment-method">
+                    <input type="radio" name="payment_gateway" value="netbanking" id="netbanking">
+                    <label for="netbanking">🏦 Net Banking</label>
+                </div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn-pay">Pay ₹{{ order.total_price }}</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/order/track/{{ order.id }}" style="color: #666;">Cancel Payment</a>
+        </div>
+    </div>
+</body>
+</html>
+

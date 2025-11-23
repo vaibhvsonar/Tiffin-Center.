@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Create Mess</title><link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}"></head>
+<body>
+<div class="container" style="max-width:700px;margin:20px auto;padding:20px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+  <h1>➕ Create Your Mess</h1>
+  <p style="color:#666;margin-bottom:15px;">Set up your mess to start receiving orders and manage your menu.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  <form method="POST">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <input type="text" name="name" placeholder="Mess Name" required>
+      <input type="text" name="cuisine_tags" placeholder="Cuisine Tags (e.g., maharashtrian, veg)" required>
+    </div>
+    <textarea name="description" rows="3" placeholder="Short description about your mess" style="width:100%;margin-top:10px;" required></textarea>
+    <div style="display:flex;gap:10px;margin-top:10px;">
+      <input type="number" name="price_level" min="0" step="0.01" placeholder="Price Level ₹" required style="flex:1;">
+    </div>
+    <button type="submit" class="btn" style="margin-top:15px;">Create Mess</button>
+  </form>
+  <div style="margin-top:15px;"><a href="/owner/dashboard" class="btn">← Back to Dashboard</a></div>
+</div>
+</body></html>

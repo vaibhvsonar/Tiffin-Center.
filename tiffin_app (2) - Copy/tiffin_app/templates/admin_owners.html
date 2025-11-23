@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mess Owners</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <style>
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .btn { padding: 10px 16px; background: #36D1DC; color: #fff; text-decoration: none; border-radius: 8px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        .table th { background: #f8f9fa; font-weight: 600; }
+        .link { color: #ff5f6d; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 Mess Owners</h1>
+            <a href="/admin/dashboard" class="btn">← Back to Dashboard</a>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Mess ID</th>
+                        <th>Mess Name</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Last Login</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for owner in owners %}
+                    <tr>
+                        <td>{{ owner.id }}</td>
+                        <td>{{ owner.username }}</td>
+                        <td>{{ owner.full_name or '-' }}</td>
+                        <td>{{ owner.email or '-' }}</td>
+                        <td>{{ owner.phone or '-' }}</td>
+                        <td>{{ owner.mess_id or '-' }}</td>
+                        <td>{{ owner.mess_name or '-' }}</td>
+                        <td>{{ owner.status or 'active' }}</td>
+                        <td>{{ owner.created_at }}</td>
+                        <td>{{ owner.last_login or 'Never' }}</td>
+                        <td>
+                            {% if owner.mess_id %}
+                            <a class="link" href="/mess/{{ owner.mess_id }}">View Mess</a>
+                            {% else %}-{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

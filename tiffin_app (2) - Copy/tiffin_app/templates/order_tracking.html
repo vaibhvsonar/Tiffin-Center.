@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order #{{ order.id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <style>
+        .tracking-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .status-timeline {
+            margin: 30px 0;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            width: 2px;
+            height: 40px;
+            background: #e0e0e0;
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 18px;
+        }
+        .timeline-item.active .timeline-icon {
+            background: #28a745;
+            color: white;
+        }
+        .timeline-item.completed .timeline-icon {
+            background: #ff5f6d;
+            color: white;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-content h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .timeline-content p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .order-details {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="tracking-container">
+        <div class="order-header">
+            <div>
+                <h1>Order #{{ order.id }}</h1>
+                <p style="color: #666; margin: 5px 0;">{{ order.mess_name }}</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 1.2rem; font-weight: 600; color: #ff5f6d;">₹{{ order.total_price }}</div>
+                <div style="color: #666;">{{ order.order_status|title }}</div>
+            </div>
+        </div>
+        
+        <div class="status-timeline">
+            {% set statuses = [
+                ('pending', '⏳', 'Order Placed', 'Your order has been received'),
+                ('confirmed', '✅', 'Order Confirmed', 'Your order has been confirmed'),
+                ('preparing', '👨‍🍳', 'Preparing', 'Your food is being prepared'),
+                ('ready', '🍽️', 'Ready', 'Your order is ready'),
+                ('out for delivery', '🚚', 'Out for Delivery', 'Your order is on the way'),
+                ('delivered', '🎉', 'Delivered', 'Your order has been delivered')
+            ] %}
+            
+            {% for status, icon, title, desc in statuses %}
+            <div class="timeline-item 
+                {% if order.order_status == status %}active
+                {% elif statuses|map(attribute=0)|list.index(status) < statuses|map(attribute=0)|list.index(order.order_status) %}completed
+                {% endif %}">
+                <div class="timeline-icon">{{ icon }}</div>
+                <div class="timeline-content">
+                    <h4>{{ title }}</h4>
+                    <p>{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="order-details">
+            <h3>Order Details</h3>
+            <div class="detail-row">
+                <span><strong>Item:</strong></span>
+                <span>{{ order.item }} (x{{ order.quantity }})</span>
+            </div>
+            <div class="detail-row">
+                <span><strong>Delivery Type:</strong></span>
+                <span>{{ order.delivery_type|title }}</span>
+            </div>
+            {% if delivery %}
+            <div class="detail-row">
+                <span><strong>Delivery Address:</strong></span>
+                <span>{{ delivery.delivery_address }}</span>
+            </div>
+            {% if delivery.delivery_person %}
+            <div class="detail-row">
+                <span><strong>Delivery Person:</strong></span>
+                <span>{{ delivery.delivery_person }}</span>
+            </div>
+            {% endif %}
+            {% endif %}
+            <div class="detail-row">
+                <span><strong>Payment Method:</strong></span>
+                <span>{{ order.payment_method|title }}</span>
+            </div>
+            <div class="detail-row">
+                <span><strong>Payment Status:</strong></span>
+                <span>{{ order.payment_status|title }}</span>
+            </div>
+            <div class="detail-row">
+                <span><strong>Order Date:</strong></span>
+                <span>{{ order.created_at }}</span>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/my-orders?user={{ order.user }}" style="color: #ff5f6d; text-decoration: none;">← Back to My Orders</a>
+        </div>
+    </div>
+</body>
+</html>
+

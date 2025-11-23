@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Tiffin Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .dashboard-header {
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        .btn-white {
+            background: white;
+            color: #ff5f6d;
+        }
+        .btn-white:hover {
+            background: #fff5f7;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff5f6d;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #333;
+            border-bottom: 3px solid #ff5f6d;
+            padding-bottom: 10px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            padding: 8px 16px;
+            background: #f8f9fa;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #ff5f6d;
+            color: white;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-confirmed { background: #d1ecf1; color: #0c5460; }
+        .status-delivered { background: #d4edda; color: #155724; }
+        .status-completed { background: #d4edda; color: #155724; }
+        .status-active { background: #d4edda; color: #155724; }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>🔐 Admin Dashboard</h1>
+                <p style="margin: 5px 0 0 0; opacity: 0.9;">Welcome, {{ session.username }}</p>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="btn btn-white">🏠 Home</a>
+                <a href="/logout" class="btn btn-white">Logout</a>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🍽️</div>
+                <div class="stat-number">{{ total_messes }}</div>
+                <div class="stat-label">Total Messes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number">{{ total_orders }}</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">{{ total_users }}</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-number">{{ total_subscriptions }}</div>
+                <div class="stat-label">Subscriptions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-number">₹{{ "%.2f"|format(total_revenue) }}</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="section">
+            <h2 class="section-title">📊 Data Management</h2>
+            <div class="nav-links">
+                <a href="/admin/orders" class="nav-link">📦 All Orders</a>
+                <a href="/admin/messes" class="nav-link">🍽️ All Messes</a>
+                <a href="/admin/users" class="nav-link">👥 All Users</a>
+                <a href="/admin/subscriptions" class="nav-link">📅 Subscriptions</a>
+                <a href="/admin/payments" class="nav-link">💳 Payments</a>
+                <a href="/admin/deliveries" class="nav-link">🚚 Deliveries</a>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">📦 Recent Orders</h2>
+                <a href="/admin/orders" style="color: #ff5f6d; text-decoration: none;">View All →</a>
+            </div>
+            {% if recent_orders %}
+            <div style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User</th>
+                            <th>Mess</th>
+                            <th>Item</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.user_name or order.user }}</td>
+                            <td>{{ order.mess_name }}</td>
+                            <td>{{ order.item }} (x{{ order.quantity }})</td>
+                            <td>₹{{ order.total_price }}</td>
+                            <td><span class="status-badge status-{{ order.order_status }}">{{ order.order_status|title }}</span></td>
+                            <td>{{ order.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No orders yet.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- All Messes -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🍽️ All Messes</h2>
+                <a href="/admin/messes" style="color: #ff5f6d; text-decoration: none;">View All →</a>
+            </div>
+            {% if all_messes %}
+            <div style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Rating</th>
+                            <th>Price Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mess in all_messes[:10] %}
+                        <tr>
+                            <td>{{ mess.id }}</td>
+                            <td>{{ mess.name }}</td>
+                            <td>{{ (mess.description or '-')[:50] }}{% if mess.description %}...{% endif %}</td>
+                            <td>⭐ {{ mess.avg_rating or 0 }}</td>
+                            {% if mess.min_price is not none and mess.max_price is not none %}
+                            <td>₹{{ mess.min_price }} – ₹{{ mess.max_price }}</td>
+                            {% else %}
+                            <td>₹{{ mess.price_level }}</td>
+                            {% endif %}
+                            <td><a href="/mess/{{ mess.id }}" style="color: #ff5f6d; text-decoration: none;">View</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No messes found.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Mess Owners -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">👤 Mess Owners</h2>
+                <a href="/admin/owners" style="color: #ff5f6d; text-decoration: none;">View Owners →</a>
+            </div>
+            {% if all_owners %}
+            <div style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Mess ID</th>
+                            <th>Created</th>
+                            <th>Last Login</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for owner in all_owners[:10] %}
+                        <tr>
+                            <td>{{ owner.id }}</td>
+                            <td>{{ owner.username }}</td>
+                            <td>{{ owner.full_name or '-' }}</td>
+                            <td>{{ owner.email or '-' }}</td>
+                            <td>{{ owner.phone or '-' }}</td>
+                            <td>{{ owner.mess_id or '-' }}</td>
+                            <td>{{ owner.created_at }}</td>
+                            <td>{{ owner.last_login or 'Never' }}</td>
+                            <td>{{ owner.status or 'active' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No mess owners found.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+

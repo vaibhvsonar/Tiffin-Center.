@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Order #{{ order.id }} - {{ order.mess_name }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}"></head>
+<body>
+<div class="container" style="max-width:900px;margin:20px auto;padding:20px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+  <h1>Order #{{ order.id }}</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0;">
+    <div style="background:#f9f9f9;padding:15px;border-radius:8px;">
+      <h3>Customer</h3>
+      <p><strong>Name:</strong> {{ order.full_name or order.username }}</p>
+      <p><strong>Email:</strong> {{ order.email }}</p>
+      <p><strong>Phone:</strong> {{ order.phone }}</p>
+    </div>
+    <div style="background:#f9f9f9;padding:15px;border-radius:8px;">
+      <h3>Order</h3>
+      <p><strong>Mess:</strong> {{ order.mess_name }}</p>
+      <p><strong>Type:</strong> {{ order.delivery_type|title }}</p>
+      <p><strong>Status:</strong> {{ order.order_status|title }}</p>
+      <p><strong>Payment:</strong> {{ order.payment_status|title }}</p>
+      {% if order.delivery_address %}<p><strong>Address:</strong> {{ order.delivery_address }}</p>{% endif %}
+    </div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+      <tbody>
+        {% for it in items %}
+        <tr><td>{{ it.item_name }}</td><td>{{ it.quantity }}</td><td>₹{{ it.price }}</td><td>₹{{ "%.2f"|format(it.price * it.quantity) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div style="background:#f9f9f9;padding:15px;border-radius:8px;margin-top:20px;">
+    <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>₹{{ order.total_price - (order.delivery_charge or 0) }}</span></div>
+    <div style="display:flex;justify-content:space-between;"><span>Delivery Charge</span><span>₹{{ order.delivery_charge or 0 }}</span></div>
+    <div style="display:flex;justify-content:space-between;"><span>Admin Commission</span><span>₹{{ "%.2f"|format(order.admin_commission or 0) }}</span></div>
+    <div style="display:flex;justify-content:space-between;"><span>Delivery Boy Payment</span><span>₹{{ "%.2f"|format(order.delivery_boy_payment or 0) }}</span></div>
+    <div style="display:flex;justify-content:space-between;font-weight:600;border-top:1px solid #e0e0e0;padding-top:10px;margin-top:10px;"><span>Total</span><span>₹{{ order.total_price }}</span></div>
+  </div>
+  <div style="margin-top:20px;">
+    <a href="/owner/orders" class="btn">← Back to Orders</a>
+  </div>
+</div>
+</body></html>

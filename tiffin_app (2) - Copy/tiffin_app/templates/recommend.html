@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations for {{ user }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: #444;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: #000;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        .filters-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .filter-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+        .filter-group select,
+        .filter-group input {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .filter-group input {
+            cursor: text;
+        }
+        .filter-group select:hover,
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #ff5f6d;
+            box-shadow: 0 0 0 3px rgba(255, 95, 109, 0.1);
+        }
+        .clear-filters {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-left: auto;
+        }
+        .clear-filters:hover {
+            background: #5a6268;
+        }
+        .favorites-toggle {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .favorites-toggle:hover {
+            transform: translateY(-2px);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            color: #222;
+            font-size: 1.3rem;
+        }
+        .card-content .desc {
+            color: #666;
+            margin-bottom: 15px;
+            flex: 1;
+            line-height: 1.5;
+        }
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .rating {
+            color: #ff5f6d;
+            font-weight: 600;
+        }
+        .price {
+            color: #28a745;
+            font-weight: 600;
+        }
+        .tags {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .btn {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .fav-btn {
+            width: 45px;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .fav-btn:hover {
+            background: #fff5f7;
+            border-color: #ff5f6d;
+        }
+        .fav-btn.favorited {
+            background: #fff5f7;
+            border-color: #ff5f6d;
+        }
+        .section-header {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 2rem;
+            color: #333;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff5f6d, #ffc371);
+            border-radius: 2px;
+        }
+        .card[data-hidden="true"] {
+            display: none !important;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            grid-column: 1 / -1;
+        }
+        .checklist-filter-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .checklist-label {
+            display: block;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .checklist-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+        .checkbox-option:hover {
+            background: #fff5f7;
+            border-color: #ff5f6d;
+        }
+        .checkbox-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #ff5f6d;
+        }
+        .checkbox-option input[type="checkbox"]:checked + span {
+            color: #ff5f6d;
+            font-weight: 600;
+        }
+        .checkbox-option:has(input[type="checkbox"]:checked) {
+            background: #fff5f7;
+            border-color: #ff5f6d;
+        }
+        .checkbox-option span {
+            font-size: 0.95rem;
+            color: #333;
+            transition: all 0.3s;
+        }
+        @media (max-width: 768px) {
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-group {
+                width: 100%;
+            }
+            .clear-filters,
+            .favorites-toggle {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Home</a>
+        <h1>🍽️ Recommendations for {{ user }}</h1>
+
+        <!-- All Filters -->
+        <div class="filters-container">
+            <div class="filter-group">
+                <label for="searchInput">🔍 Search</label>
+                <input type="text" id="searchInput" placeholder="Search mess by name...">
+            </div>
+            
+            <div class="filter-group">
+                <label for="vegFilter">🍽️ Food Type</label>
+                <select id="vegFilter">
+                    <option value="">All Types</option>
+                    <option value="veg">Vegetarian</option>
+                    <option value="nonveg">Non-Vegetarian</option>
+                    <option value="both">Both Veg & Non-Veg</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="cuisineFilter">🌶️ Cuisine</label>
+                <select id="cuisineFilter">
+                    <option value="">All Cuisines</option>
+                    <option value="maharashtrian">Maharashtrian</option>
+                    <option value="gujarati">Gujarati</option>
+                    <option value="south indian">South Indian</option>
+                    <option value="konkani">Konkani</option>
+                    <option value="snacks">Snacks</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="sortSelect">📊 Sort By</label>
+                <select id="sortSelect">
+                    <option value="rating">Rating</option>
+                    <option value="name">Name</option>
+                    <option value="price">Price</option>
+                </select>
+            </div>
+            
+            <button class="favorites-toggle" id="toggleFavs">❤️ View Favorites</button>
+            <button class="clear-filters" onclick="clearFilters()">Clear Filters</button>
+        </div>
+
+        <div class="section-header">Insights</div>
+        <div style="text-align:center;margin-bottom:20px;">
+            <img src="/recommend/{{ user }}/chart" alt="Your Preferences" style="max-width:100%;height:auto;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+        </div>
+        <!-- Checklist Filter -->
+        <div class="checklist-filter-container">
+            <label class="checklist-label">🏷️ Filter by Tags:</label>
+            <div class="checklist-options">
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="home-cooked">
+                    <span>🏠 Home-cooked</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="mixed">
+                    <span>🍽️ Mixed</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="family">
+                    <span>👨‍👩‍👧‍👦 Family</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="spicy">
+                    <span>🌶️ Spicy</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="medium">
+                    <span>⚡ Medium</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="low spicy">
+                    <span>😊 Low Spicy</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" class="tag-checkbox" value="healthy">
+                    <span>🥗 Healthy</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- All Messes Grid -->
+        <div class="grid" id="messesGrid">
+            {% set items = recommended_messes if recommended_messes is defined and recommended_messes else (veg_messes + nonveg_messes + mixed_messes) %}
+            {% for m in items %}
+            <div class="card" 
+                 data-name="{{ m.name|lower }}"
+                 data-veg-type="{% if 'vegetarian' in m.cuisine_tags|lower and 'non-veg' not in m.cuisine_tags|lower and 'non-vegetarian' not in m.cuisine_tags|lower %}veg{% elif 'non-veg' in m.cuisine_tags|lower or 'non-vegetarian' in m.cuisine_tags|lower %}nonveg{% else %}both{% endif %}"
+                 data-cuisine="{{ (m.cuisine_tags or '')|lower }}"
+                 data-features="{{ (m.features or '')|lower }}"
+                 data-rating="{{ m.avg_rating }}"
+                 data-price="{{ m.price_level }}"
+                 data-id="{{ m.id }}">
+                <img src="{{ m.photo | img_url }}" alt="{{ m.name }}" onerror="this.src='{{ url_for('static', filename='img/placeholder.png') }}'">
+                <div class="card-content">
+                    <h3>{{ m.name }}</h3>
+                    <p class="desc">{{ m.description }}</p>
+                    <div class="card-info">
+                        <span class="rating">⭐ {{ m.avg_rating }}</span>
+                        <span class="price">₹{{ m.price_level }}</span>
+                    </div>
+                    <div class="tags">{{ m.cuisine_tags }}</div>
+                    <div class="card-actions">
+                        <a href="/mess/{{ m.id }}" class="btn">View Details</a>
+                        <a href="/subscription/{{ m.id }}" class="btn">Subscribe</a>
+                        <button class="fav-btn" data-id="{{ m.id }}" title="Add to favorites">🤍</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const vegFilter = document.getElementById('vegFilter');
+        const cuisineFilter = document.getElementById('cuisineFilter');
+        const sortSelect = document.getElementById('sortSelect');
+        const toggleFavs = document.getElementById('toggleFavs');
+        const cards = document.querySelectorAll('.card');
+        let showingFavs = false;
+
+        // Load favorites from localStorage
+        function loadFavorites() {
+            const favs = JSON.parse(localStorage.getItem('favourites') || '[]');
+            cards.forEach(card => {
+                const favBtn = card.querySelector('.fav-btn');
+                const cardId = card.dataset.id;
+                if (favs.includes(cardId)) {
+                    favBtn.textContent = '❤️';
+                    favBtn.classList.add('favorited');
+                } else {
+                    favBtn.textContent = '🤍';
+                    favBtn.classList.remove('favorited');
+                }
+            });
+        }
+
+        // Toggle favorite
+        function toggleFavorite(cardId) {
+            let favs = JSON.parse(localStorage.getItem('favourites') || '[]');
+            const favBtn = document.querySelector(`.fav-btn[data-id="${cardId}"]`);
+            
+            if (favs.includes(cardId)) {
+                favs = favs.filter(id => id !== cardId);
+                favBtn.textContent = '🤍';
+                favBtn.classList.remove('favorited');
+            } else {
+                favs.push(cardId);
+                favBtn.textContent = '❤️';
+                favBtn.classList.add('favorited');
+            }
+            localStorage.setItem('favourites', JSON.stringify(favs));
+            
+            // If showing favorites, update display
+            if (showingFavs) {
+                applyFilters();
+            }
+        }
+
+        // Apply all filters
+        function applyFilters() {
+            const searchValue = searchInput.value.toLowerCase();
+            const vegValue = vegFilter.value.toLowerCase();
+            const cuisineValue = cuisineFilter.value.toLowerCase();
+            const favs = JSON.parse(localStorage.getItem('favourites') || '[]');
+            
+            // Get selected tag checkboxes
+            const selectedTags = Array.from(document.querySelectorAll('.tag-checkbox:checked')).map(cb => cb.value.toLowerCase());
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const cardName = card.dataset.name || '';
+                const cardVegType = card.dataset.vegType || '';
+                const cardCuisine = (card.dataset.cuisine || '').toLowerCase();
+                const cardId = card.dataset.id;
+                
+                let show = true;
+                
+                // Search filter
+                if (searchValue && !cardName.includes(searchValue)) {
+                    show = false;
+                }
+                
+                // Veg filter
+                if (show && vegValue && cardVegType !== vegValue) {
+                    show = false;
+                }
+                
+                // Cuisine filter
+                if (show && cuisineValue && !cardCuisine.includes(cuisineValue)) {
+                    show = false;
+                }
+                
+                // Tag checklist filter (multiple tags - show if ANY selected tag matches)
+                if (show && selectedTags.length > 0) {
+                    let tagMatch = false;
+                    for (const tag of selectedTags) {
+                        if (cardCuisine.includes(tag)) {
+                            tagMatch = true;
+                            break;
+                        }
+                    }
+                    if (!tagMatch) {
+                        show = false;
+                    }
+                }
+                
+                // Favorites filter
+                if (show && showingFavs && !favs.includes(cardId)) {
+                    show = false;
+                }
+                
+                if (show) {
+                    card.style.display = '';
+                    card.setAttribute('data-hidden', 'false');
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                    card.setAttribute('data-hidden', 'true');
+                }
+            });
+            
+            // Show empty state if needed
+            const grid = document.getElementById('messesGrid');
+            let emptyState = document.querySelector('.empty-state');
+            
+            if (visibleCount === 0) {
+                if (!emptyState) {
+                    emptyState = document.createElement('div');
+                    emptyState.className = 'empty-state';
+                    emptyState.innerHTML = '<h3>No messes match your filters</h3><p>Try adjusting your filter options</p>';
+                    grid.appendChild(emptyState);
+                }
+            } else if (emptyState) {
+                emptyState.remove();
+            }
+        }
+
+        // Sort cards
+        function sortCards() {
+            const sortBy = sortSelect.value;
+            const grid = document.getElementById('messesGrid');
+            
+            // Get all cards fresh from DOM (NodeList might be stale after DOM manipulation)
+            const allCards = Array.from(grid.querySelectorAll('.card'));
+            
+            // Store current visibility state before sorting
+            const visibilityMap = new Map();
+            allCards.forEach(card => {
+                visibilityMap.set(card, {
+                    display: card.style.display,
+                    hidden: card.getAttribute('data-hidden')
+                });
+            });
+            
+            // Sort cards
+            allCards.sort((a, b) => {
+                if (sortBy === 'rating') {
+                    const ratingA = parseFloat(a.dataset.rating) || 0;
+                    const ratingB = parseFloat(b.dataset.rating) || 0;
+                    return ratingB - ratingA;
+                } else if (sortBy === 'price') {
+                    const priceA = parseFloat(a.dataset.price) || 0;
+                    const priceB = parseFloat(b.dataset.price) || 0;
+                    return priceA - priceB;
+                } else {
+                    // Sort by name
+                    const nameA = (a.dataset.name || '').toLowerCase();
+                    const nameB = (b.dataset.name || '').toLowerCase();
+                    return nameA.localeCompare(nameB);
+                }
+            });
+            
+            // Reorder all cards in DOM
+            allCards.forEach(card => {
+                grid.appendChild(card);
+                // Restore visibility state
+                const state = visibilityMap.get(card);
+                if (state) {
+                    card.style.display = state.display;
+                    if (state.hidden) {
+                        card.setAttribute('data-hidden', state.hidden);
+                    }
+                }
+            });
+        }
+
+        // Clear all filters
+        function clearFilters() {
+            searchInput.value = '';
+            vegFilter.value = '';
+            cuisineFilter.value = '';
+            sortSelect.value = 'rating';
+            showingFavs = false;
+            toggleFavs.textContent = '❤️ View Favorites';
+            // Clear all tag checkboxes
+            document.querySelectorAll('.tag-checkbox').forEach(cb => cb.checked = false);
+            applyFilters();
+            sortCards();
+        }
+
+        // Toggle favorites view
+        function toggleFavoritesView() {
+            showingFavs = !showingFavs;
+            toggleFavs.textContent = showingFavs ? '👀 Show All' : '❤️ View Favorites';
+            applyFilters();
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', applyFilters);
+        vegFilter.addEventListener('change', applyFilters);
+        cuisineFilter.addEventListener('change', applyFilters);
+        sortSelect.addEventListener('change', () => {
+            sortCards();
+        });
+        toggleFavs.addEventListener('click', toggleFavoritesView);
+        
+        // Tag checkbox listeners
+        document.querySelectorAll('.tag-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // Update styling for checked state (fallback for browsers without :has() support)
+                const option = this.closest('.checkbox-option');
+                if (this.checked) {
+                    option.style.background = '#fff5f7';
+                    option.style.borderColor = '#ff5f6d';
+                } else {
+                    option.style.background = '#f8f9fa';
+                    option.style.borderColor = '#e0e0e0';
+                }
+                applyFilters();
+            });
+        });
+
+        // Favorite button clicks
+        cards.forEach(card => {
+            const favBtn = card.querySelector('.fav-btn');
+            favBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFavorite(card.dataset.id);
+            });
+        });
+
+        // Initialize checkbox styling
+        document.querySelectorAll('.tag-checkbox').forEach(checkbox => {
+            const option = checkbox.closest('.checkbox-option');
+            if (checkbox.checked) {
+                option.style.background = '#fff5f7';
+                option.style.borderColor = '#ff5f6d';
+            }
+        });
+        
+        // Initialize
+        loadFavorites();
+        applyFilters();
+        sortCards();
+    </script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ mess['name'] }} - Tiffin Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .mess-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #666;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: #ff5f6d;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .mess-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .mess-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        .mess-image:hover {
+            transform: scale(1.02);
+        }
+        .mess-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .mess-title {
+            font-size: 2.5rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .mess-description {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .mess-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tag {
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 95, 109, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 95, 109, 0.4);
+        }
+        .btn-secondary {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 2rem;
+            margin: 0 0 25px 0;
+            color: #333;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff5f6d, #ffc371);
+            border-radius: 2px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .menu-item {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: #ff5f6d;
+            box-shadow: 0 8px 20px rgba(255, 95, 109, 0.2);
+            background: linear-gradient(135deg, #fff5f7, #ffe0e6);
+        }
+        .menu-item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .menu-item-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff5f6d;
+        }
+        .ratings-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rating-item {
+            background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196f3;
+            transition: all 0.3s;
+        }
+        .rating-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+        }
+        .rating-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .rating-user {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .rating-score {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffc107;
+        }
+        .rating-comment {
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .rating-date {
+            color: #999;
+            font-size: 0.85rem;
+        }
+        .form-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff5f6d;
+            box-shadow: 0 0 0 3px rgba(255, 95, 109, 0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 95, 109, 0.3);
+        }
+        .legacy-form {
+            margin-top: 20px;
+        }
+        .legacy-form summary {
+            cursor: pointer;
+            color: #666;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .legacy-form summary:hover {
+            background: #e9ecef;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        @media (max-width: 768px) {
+            .mess-header {
+                grid-template-columns: 1fr;
+            }
+            .mess-image {
+                height: 250px;
+            }
+            .mess-title {
+                font-size: 2rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mess-container">
+        <a href="/" class="back-link">← Back to Home</a>
+        
+        <!-- Mess Header -->
+        <div class="mess-header">
+            <img src="{{ mess['photo'] | img_url }}" alt="{{ mess['name'] }}" class="mess-image" onerror="this.src='{{ url_for('static', filename='img/placeholder.png') }}'">
+            <div class="mess-info">
+                <h1 class="mess-title">{{ mess['name'] }}</h1>
+                <p class="mess-description">{{ mess['description'] }}</p>
+                <div class="mess-tags">
+                    {% for tag in (mess['cuisine_tags'] or '').split(',') %}
+                        {% set t = tag.strip() %}
+                        {% if t %}
+                            <span class="tag">{{ t }}</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="action-buttons">
+                    <a href="{{ url_for('show_order_form', mess_id=mess['id']) }}" class="btn-primary">🛒 Place Order</a>
+                    <a href="/subscription/{{ mess['id'] }}" class="btn-secondary">📅 Subscribe</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <div class="section">
+            <h2 class="section-title">🍽️ Menu</h2>
+            {% if menu %}
+            <div class="menu-grid">
+                {% for item in menu %}
+                <div class="menu-item">
+                    <span class="menu-item-name">{{ item['item'] }}</span>
+                    <span class="menu-item-price">₹{{ item['price'] }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No menu items available at the moment.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Legacy Order Form (Collapsible) -->
+        <div class="section legacy-form">
+            <details>
+                <summary>Simple Order Form (Legacy)</summary>
+                <div class="form-container">
+                    <form action="{{ url_for('enhanced_order') }}" method="post">
+                        <input type="hidden" name="mess_id" value="{{ mess['id'] }}">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="user" placeholder="Your username" required>
+                            </div>
+                            <div class="form-group">
+                                <select name="item" required>
+                                    <option value="">Select an item</option>
+                                    {% for item in menu %}
+                                    <option value="{{ item['item'] }}">{{ item['item'] }} — ₹{{ item['price'] }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="form-button">Place Order</button>
+                    </form>
+                </div>
+            </details>
+        </div>
+
+        <!-- Ratings Section -->
+        <div class="section">
+            <h2 class="section-title">⭐ Ratings & Reviews</h2>
+            {% if ratings %}
+            <ul class="ratings-list">
+                {% for r in ratings %}
+                <li class="rating-item">
+                    <div class="rating-header">
+                        <span class="rating-user">{{ r['user'] }}</span>
+                        <span class="rating-score">
+                            {% for i in range(r['score']) %}⭐{% endfor %}
+                            <span>{{ r['score'] }}/5</span>
+                        </span>
+                    </div>
+                    {% if r['comment'] %}
+                    <p class="rating-comment">{{ r['comment'] }}</p>
+                    {% endif %}
+                    <span class="rating-date">{{ r['created_at'] }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty-state">
+                <p>No ratings yet. Be the first to rate!</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Leave Rating Section -->
+        <div class="section">
+            <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 20px;">💬 Leave a Rating</h3>
+            <div class="form-container">
+                <form action="/rate" method="post">
+                    <input type="hidden" name="mess_id" value="{{ mess['id'] }}">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user">Your Name</label>
+                            <input type="text" id="user" name="user" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="score">Rating</label>
+                            <select id="score" name="score" required>
+                                <option value="">Select rating</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent (5)</option>
+                                <option value="4">⭐⭐⭐⭐ Very Good (4)</option>
+                                <option value="3">⭐⭐⭐ Good (3)</option>
+                                <option value="2">⭐⭐ Fair (2)</option>
+                                <option value="1">⭐ Poor (1)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Your Review</label>
+                        <textarea id="comment" name="comment" rows="4" placeholder="Share your experience..."></textarea>
+                    </div>
+                    <button type="submit" class="form-button">Submit Rating</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

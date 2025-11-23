@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiffin Finder - Home-Style Meals Delivered</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(255, 95, 109, 0.1), rgba(255, 195, 113, 0.1));
+            padding: 60px 20px;
+            margin-bottom: 50px;
+            border-radius: 0 0 30px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 95, 109, 0.1), transparent);
+            border-radius: 50%;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 195, 113, 0.1), transparent);
+            border-radius: 50%;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero-section .subtitle {
+            font-size: 1.4rem;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .hero-section .description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(255, 95, 109, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 95, 109, 0.5);
+        }
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+        .cta-button-secondary {
+            background: white;
+            color: #ff5f6d;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .cta-button-secondary:hover {
+            background: #fff5f7;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Quick Categories */
+        .quick-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .category-chip {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .category-chip:hover {
+            border-color: #ff5f6d;
+            background: #fff5f7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 95, 109, 0.2);
+        }
+        
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin: 50px 0 40px;
+            position: relative;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff5f6d, #ffc371);
+            border-radius: 2px;
+        }
+        
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff5f6d, #ffc371);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+        .card-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #222;
+            font-weight: 600;
+        }
+        .card-content .desc {
+            flex: 1;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        .card-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .rating-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            color: #ff5f6d;
+            font-size: 1rem;
+            background: #fff5f7;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        .price-badge {
+            background: linear-gradient(135deg, #36D1DC, #5B86E5);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+        .tag {
+            background: #f0f0f0;
+            color: #666;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        .card-actions {
+            margin-top: auto;
+            padding-top: 15px;
+        }
+        .card-actions .btn {
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            display: block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 95, 109, 0.3);
+        }
+        .card-actions .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 95, 109, 0.4);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .empty-state-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+        .empty-state h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .empty-state p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 15px;
+        }
+        
+        /* Features Section */
+        .features-section {
+            background: white;
+            padding: 50px 20px;
+            margin: 50px 0;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            .hero-section .subtitle {
+                font-size: 1.2rem;
+            }
+            .hero-section .description {
+                font-size: 1rem;
+            }
+            .hero-stats {
+                gap: 20px;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .cta-button {
+                width: 100%;
+            }
+        }
+        .nav-header {
+            background: white;
+            padding: 15px 20px;
+            margin: -20px -20px 30px -20px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            padding: 8px 16px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-link:hover {
+            background: #f8f9fa;
+            color: #ff5f6d;
+        }
+        .nav-link.login {
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            font-weight: 600;
+        }
+        .nav-link.login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 95, 109, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Header -->
+        <div class="nav-header">
+            <a href="/" class="nav-logo">🍽️ Tiffin Finder</a>
+            <div class="nav-links">
+                <a href="/recommend/guest" class="nav-link">Browse</a>
+                {% if session.user_id %}
+                <a href="/user/dashboard" class="nav-link">My Dashboard</a>
+                <a href="/logout" class="nav-link">Logout</a>
+                {% elif session.admin_id %}
+                <a href="/admin/dashboard" class="nav-link">Admin</a>
+                <a href="/logout" class="nav-link">Logout</a>
+                {% elif session.owner_id %}
+                <a href="/owner/dashboard" class="nav-link">Owner</a>
+                <a href="/logout" class="nav-link">Logout</a>
+                {% else %}
+                <a href="/login" class="nav-link login">👤 Login</a>
+                <a href="/register" class="nav-link">Register</a>
+                <a href="/admin/login" class="nav-link" style="font-size: 0.8rem;">Admin</a>
+                <a href="/owner/login" class="nav-link" style="font-size: 0.8rem;">Owner</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>🍽️ Tiffin Finder</h1>
+                <p class="subtitle">Authentic Home-Style Meals</p>
+                <p class="description">
+                    Discover the best tiffin services in your area. From traditional Maharashtrian thalis to spicy South Indian meals, 
+                    find your perfect home-cooked meal delivered fresh to your doorstep.
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ messes|length if messes else 0 }}+</div>
+                        <div class="stat-label">Messes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">⭐ 4.5</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">🚚</div>
+                        <div class="stat-label">Fast Delivery</div>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="cta-buttons">
+                    <a href="/recommend/guest" class="cta-button">
+                        <span>✨ Explore Recommendations</span>
+                    </a>
+                    <a href="#messes" class="cta-button cta-button-secondary">
+                        <span>🍽️ Browse All Messes</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Categories -->
+        <div class="quick-categories">
+            <a href="/recommend/guest" class="category-chip">🌶️ Spicy</a>
+            <a href="/recommend/guest" class="category-chip">🏠 Home-Cooked</a>
+            <a href="/recommend/guest" class="category-chip">🥗 Healthy</a>
+            <a href="/recommend/guest" class="category-chip">👨‍👩‍👧‍👦 Family Style</a>
+            <a href="/recommend/guest" class="category-chip">🍽️ Mixed Cuisine</a>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="section-header">
+                <h2>Why Choose Tiffin Finder?</h2>
+                <p>Everything you need for a perfect meal experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Home Delivery</h3>
+                    <p>Get your favorite meals delivered fresh to your doorstep</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💳</div>
+                    <h3>Easy Payments</h3>
+                    <p>Pay online or cash on delivery - your choice</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Rated & Reviewed</h3>
+                    <p>Real reviews from real customers to help you decide</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📅</div>
+                    <h3>Subscription Plans</h3>
+                    <p>Subscribe for regular meals and never worry about food</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable delivery service</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🍽️</div>
+                    <h3>Variety of Cuisines</h3>
+                    <p>From Maharashtrian to South Indian, find it all</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messes Section -->
+        <div id="messes">
+            <div class="section-header">
+                <h2>All Messes</h2>
+                <p>Browse through our collection of authentic tiffin services</p>
+            </div>
+
+            {% if messes %}
+            <div class="grid">
+                {% for m in messes %}
+                <div class="card">
+                    <img src="{{ m.photo | img_url }}" alt="{{ m.name }} - Mess photo" loading="lazy" onerror="this.src='{{ url_for('static', filename='img/placeholder.png') }}'">
+                    <div class="card-content">
+                        <h3>{{ m.name }}</h3>
+                        <p class="desc">{{ m.description }}</p>
+                        <div class="card-info">
+                            <span class="rating-badge">
+                                ⭐ {{ m.avg_rating }}
+                            </span>
+                            <span class="price-badge">
+                                ₹{{ m.price_level }}
+                            </span>
+                        </div>
+                        {% if m.cuisine_tags %}
+                        <div class="card-tags">
+                            {% for tag in m.cuisine_tags.split(',')[:3] %}
+                            <span class="tag">{{ tag.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="card-actions">
+                            <a href="/mess/{{ m.id }}" class="btn">View Details & Order</a>
+                            <a href="/subscription/{{ m.id }}" class="btn">Subscribe</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">🍽️</div>
+                <h3>No messes available at the moment</h3>
+                <p>We're working on adding more amazing tiffin services. Check back soon!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

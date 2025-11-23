@@ -1,0 +1,18 @@
+<article class="card" 
+         data-name="{{ m['name'] }}" 
+         data-cuisine="{{ m['cuisine_tags'] }}" 
+         data-rating="{{ m['avg_rating'] }}" 
+         data-price="{{ m['price'] }}" 
+         data-id="{{ m['id'] }}">
+  <img src="{{ m['photo'] | img_url }}" alt="tiffin photo" onerror="this.src='{{ url_for('static', filename='img/placeholder.png') }}'"/>
+  <div class="card-content">
+    <h3>{{ m['name'] }}</h3>
+    <p class="desc">{{ m['description'] }}</p>
+    <p class="rating">⭐ {{ m['avg_rating'] }} | {% if m['min_price'] is not none and m['max_price'] is not none %}₹{{ m['min_price'] }} – ₹{{ m['max_price'] }}{% else %}₹{{ m['price_level'] or m['price'] }}{% endif %}</p>
+    <div class="tags">{{ m['cuisine_tags'] }}</div>
+    <div class="actions">
+      <a class="btn" href="/mess/{{ m['id'] }}">View</a>
+      <button class="fav-btn" title="Add to favourites">🤍</button>
+    </div>
+  </div>
+</article>

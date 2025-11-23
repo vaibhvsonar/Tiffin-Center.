@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subscription Plans - Mess Owner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%); min-height: 100vh; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .btn { background: #36D1DC; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+    .form { background: #f8f9fa; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { font-weight: 600; margin-bottom: 6px; display: block; }
+    input, select { width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; }
+    .btn-primary { background: linear-gradient(135deg, #ff5f6d, #ffc371); border: none; padding: 10px 16px; color: #fff; border-radius: 8px; cursor: pointer; }
+    .table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .table th, .table td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+    .table th { background: #f8f9fa; }
+    .empty { background: #fff; border: 2px dashed #e0e0e0; border-radius: 12px; padding: 18px; text-align: center; color: #666; }
+    .flash { margin: 10px 0; padding: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📅 Subscription Plans</h1>
+      <a href="/owner/dashboard" class="btn">← Back to Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="form">
+      <h3 style="margin-top:0;">Add or Update Plan</h3>
+      <form method="POST" action="/owner/subscription-plans">
+        <div class="form-row">
+          <div>
+            <label>Plan Type</label>
+            <select name="plan_type" required>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="3-month">3-Month</option>
+              <option value="6-month">6-Month</option>
+              <option value="annual">Annual</option>
+            </select>
+          </div>
+          <div>
+            <label>Price (₹)</label>
+            <input type="number" step="0.01" name="price" required placeholder="e.g., 999.00">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:10px;">Save Plan</button>
+      </form>
+    </div>
+
+    <h2 style="margin-top:0;">Current Plans</h2>
+    {% if plans and plans|length > 0 %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Plan Type</th>
+            <th>Price (₹)</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in plans %}
+          <tr>
+            <td>{{ p.plan_type|title }}</td>
+            <td>₹{{ "%.2f"|format(p.price) }}</td>
+            <td>{{ p.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">
+        <p>No plans yet. Add your first plan above.</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Placed Successfully</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <style>
+        .success-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .success-message {
+            color: #28a745;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .order-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <div class="success-message">Order Placed Successfully!</div>
+        
+        <div class="order-info">
+            <h3>Order Details</h3>
+            <div class="info-row">
+                <span><strong>Order ID:</strong></span>
+                <span>#{{ order.id }}</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Mess:</strong></span>
+                <span>{{ order.mess_name }}</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Item:</strong></span>
+                <span>{{ order.item }} (x{{ order.quantity }})</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Total Amount:</strong></span>
+                <span>₹{{ order.total_price }}</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Delivery Type:</strong></span>
+                <span>{{ order.delivery_type|title }}</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Payment Method:</strong></span>
+                <span>{{ order.payment_method|title }}</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Payment Status:</strong></span>
+                <span>{{ order.payment_status|title }}</span>
+            </div>
+            <div class="info-row">
+                <span><strong>Order Status:</strong></span>
+                <span>{{ order.order_status|title }}</span>
+            </div>
+            {% if order.delivery_address %}
+            <div class="info-row">
+                <span><strong>Delivery Address:</strong></span>
+                <span style="text-align: right; max-width: 50%;">{{ order.delivery_address }}</span>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div style="background: #e3f2fd; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+            <h4 style="margin-top: 0; color: #1976d2;">📦 What's Next?</h4>
+            <p style="margin: 5px 0;">✅ Your order has been confirmed</p>
+            <p style="margin: 5px 0;">📱 You'll receive updates via SMS/Email</p>
+            <p style="margin: 5px 0;">🚚 Track your order in real-time below</p>
+            {% if order.payment_status == 'pending' %}
+            <p style="margin: 5px 0; color: #f57c00;">💳 Complete payment to proceed</p>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/order/track/{{ order.id }}" class="btn">📦 Track Order</a>
+            {% if order.payment_status == 'pending' %}
+            <a href="/payment/process/{{ order.id }}" class="btn" style="background: linear-gradient(135deg, #28a745, #20c997);">💳 Complete Payment</a>
+            {% endif %}
+            <a href="/my-orders?user={{ order.user }}" class="btn btn-secondary">📋 My Orders</a>
+            <a href="/" class="btn btn-secondary">🏠 Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <style>
+        .subscription-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .subscription-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .subscription-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .subscription-info {
+            flex: 1;
+        }
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .status-active { background: #d4edda; color: #155724; }
+        .status-paused { background: #fff3cd; color: #856404; }
+        .status-cancelled { background: #f8d7da; color: #721c24; }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .detail-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .detail-card h4 {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .detail-card p {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="subscription-container">
+        <div class="subscription-header">
+            <img src="{{ subscription.mess_photo | img_url }}" alt="{{ subscription.mess_name }}" class="subscription-image" onerror="this.src='{{ url_for('static', filename='img/placeholder.png') }}'">
+            <div class="subscription-info">
+                <h1>{{ subscription.mess_name }}</h1>
+                <p style="color: #666;">Subscription Plan</p>
+                <span class="status-badge status-{{ subscription.status }}">{{ subscription.status|title }}</span>
+            </div>
+        </div>
+        
+        <div class="details-grid">
+            <div class="detail-card">
+                <h4>Plan Type</h4>
+                <p>{{ subscription.plan_type|title }}</p>
+            </div>
+            <div class="detail-card">
+                <h4>Meal Type</h4>
+                <p>{{ subscription.meal_type|title }}</p>
+            </div>
+            <div class="detail-card">
+                <h4>Start Date</h4>
+                <p>{{ subscription.start_date }}</p>
+            </div>
+            <div class="detail-card">
+                <h4>End Date</h4>
+                <p>{{ subscription.end_date or 'Ongoing' }}</p>
+            </div>
+            <div class="detail-card">
+                <h4>Auto Renew</h4>
+                <p>{{ 'Yes' if subscription.auto_renew else 'No' }}</p>
+            </div>
+            <div class="detail-card">
+                <h4>Created</h4>
+                <p>{{ subscription.created_at }}</p>
+            </div>
+        </div>
+        
+        <div class="details-grid" style="margin-top: 10px;">
+            <div class="detail-card">
+                <h4>Cancelled Days</h4>
+                <p>{{ cancellations|length }}</p>
+            </div>
+            <div class="detail-card">
+                <h4>Total Penalty</h4>
+                <p>₹{{ total_penalty }}</p>
+            </div>
+        </div>
+        
+        {% if subscription.status == 'active' %}
+        <div class="actions" style="flex-direction: column; align-items: flex-start;">
+            <form method="POST" action="/subscription/cancel-day/{{ subscription.id }}" style="display: block; width: 100%;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="date" name="cancelled_date" required>
+                    <input type="number" name="penalty" min="0" max="50" value="10" required style="width: 120px;" placeholder="Penalty ₹">
+                    <button type="submit" class="btn btn-danger">Add Cancelled Day</button>
+                </div>
+            </form>
+            {% if cancellations %}
+            <div style="margin-top: 15px; width: 100%;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Penalty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in cancellations %}
+                        <tr>
+                            <td>{{ c.cancelled_date }}</td>
+                            <td>₹{{ c.penalty_charge }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+            <a href="/my-subscriptions?user={{ subscription.user }}" class="btn btn-secondary" style="margin-top: 10px;">Back to Subscriptions</a>
+        </div>
+        {% else %}
+        <div class="actions">
+            <a href="/my-subscriptions?user={{ subscription.user }}" class="btn btn-secondary">Back to Subscriptions</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+

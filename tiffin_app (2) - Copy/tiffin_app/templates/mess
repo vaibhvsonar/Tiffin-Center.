@@ -1,0 +1,42 @@
+# <!-- {'id':101,'name':'Meat Lovers Corner','description':'Non-veg thalis and biryanis.','photo':url_for('static', filename='img/meat_lovers.jpg'),'cuisine_tags':'North Indian','avg_rating':4.7,'price':120},
+#     {'id':102,'name':'Chicken Zaika','description':'Tandoori, curries and kebabs.','photo':url_for('static', filename='img/chicken_zaika.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':130},
+#     {'id':103,'name':'Fish Fry House','description':'Fresh fried fish and seafood specials.','photo':url_for('static', filename='img/fish_fry.jpg'),'cuisine_tags':'Gujarati','avg_rating':4.6,'price':150},
+#     {'id':104,'name':'Non-Veg Express','description':'Quick non-veg meals and fast food.','photo':url_for('static', filename='img/nonveg_express.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.3,'price':90},
+#     {'id':105,'name':'Tandoori Tales','description':'Authentic tandoori meats and kebabs.','photo':url_for('static', filename='img/tandoori_tales.jpg'),'cuisine_tags':'North Indian','avg_rating':4.8,'price':140},
+#     {'id':106,'name':'Grill House','description':'Grilled chicken, mutton and seafood.','photo':url_for('static', filename='img/grill_house.jpg'),'cuisine_tags':'North Indian','avg_rating':4.6,'price':125},
+#     {'id':107,'name':'Kebab King','description':'Variety of kebabs and curries.','photo':url_for('static', filename='img/kebab_king.jpg'),'cuisine_tags':'North Indian','avg_rating':4.7,'price':135},
+#     {'id':108,'name':'Chicken Hub','description':'Non-veg fast food and meals.','photo':url_for('static', filename='img/chicken_hub.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.4,'price':95},
+#     {'id':109,'name':'Seafood Shack','description':'Fresh seafood dishes daily.','photo':url_for('static', filename='img/seafood_shack.jpg'),'cuisine_tags':'Chinese','avg_rating':4.5,'price':150},
+#     {'id':110,'name':'Meat Mania','description':'Tandoori and North Indian non-veg delights.','photo':url_for('static', filename='img/meat_mania.jpg'),'cuisine_tags':'North Indian','avg_rating':4.6,'price':140},
+#     {'id':111,'name':'Non-Veg Tandoor','description':'Tandoori chicken and kebabs.','photo':url_for('static', filename='img/nonveg_tandoor.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':130},
+#     {'id':112,'name':'Grill & Chill','description':'Grilled meats with sides.','photo':url_for('static', filename='img/grill_chill.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.4,'price':120} -->
+
+
+
+# <!-- {'id':1,'name':'Annapurna South Indian Mess','description':'Authentic dosas, idlis and filter coffee served hot!','photo':url_for('static', filename='img/annapurna.jpg'),'cuisine_tags':'South Indian','avg_rating':4.7,'price':80},
+#     {'id':2,'name':'Gujju Rasoi','description':'Thalis with authentic dhokla, kadhi, thepla and sweets.','photo':url_for('static', filename='img/gujju_rasoi.jpg'),'cuisine_tags':'Gujarati','avg_rating':4.8,'price':90},
+#     {'id':3,'name':'Marathi Tadka','description':'Home-style varan bhaat, bhakri and spicy sabzis.','photo':url_for('static', filename='img/marathi_tadka.jpg'),'cuisine_tags':'Maharashtrian','avg_rating':4.6,'price':70},
+#     {'id':4,'name':'South Spice','description':'Healthy south Indian meals and coconut chutney.','photo':url_for('static', filename='img/south_spice.jpg'),'cuisine_tags':'South Indian','avg_rating':4.5,'price':85},
+#     {'id':5,'name':'Veggie Delight','description':'Pure vegetarian fast food and snacks.','photo':url_for('static', filename='img/veggie_delight.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.3,'price':60},
+#     {'id':6,'name':'Dosa World','description':'Crispy dosas with multiple fillings.','photo':url_for('static', filename='img/dosa_world.jpg'),'cuisine_tags':'South Indian','avg_rating':4.4,'price':70},
+#     {'id':7,'name':'Thali Heaven','description':'Multi-cuisine veg thalis.','photo':url_for('static', filename='img/thali_heaven.jpg'),'cuisine_tags':'North Indian','avg_rating':4.6,'price':100},
+#     {'id':8,'name':'Green Bowl','description':'Healthy vegetarian bowls with salads.','photo':url_for('static', filename='img/green_bowl.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.2,'price':90},
+#     {'id':9,'name':'Biryani Veg','description':'Vegetarian biryanis with raita.','photo':url_for('static', filename='img/biryani_veg.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':95},
+#     {'id':10,'name':'Snack Attack','description':'Pure veg fast food and snacks.','photo':url_for('static', filename='img/snack_attack.jpg'),'cuisine_tags':'Snacks','avg_rating':4.1,'price':50},
+#     {'id':11,'name':'Curry Leaf','description':'Authentic South Indian curries.','photo':url_for('static', filename='img/curry_leaf.jpg'),'cuisine_tags':'South Indian','avg_rating':4.6,'price':80},
+#     {'id':12,'name':'Thali Express','description':'North Indian vegetarian thalis.','photo':url_for('static', filename='img/thali_express.jpg'),'cuisine_tags':'North Indian','avg_rating':4.4,'price':75} -->
+
+
+
+#  <!-- {'id':201,'name':'Urban Tadka','description':'Veg & Non-Veg thalis.','photo':url_for('static', filename='img/urban_tadka.jpg'),'cuisine_tags':'North Indian','avg_rating':4.6,'price':100},
+#     {'id':202,'name':'Zaika-e-Hyderabad','description':'Mixed biryanis and curries.','photo':url_for('static', filename='img/zaika_hyderabad.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':120},
+#     {'id':203,'name':'Spice & Grill','description':'Veg & Non-Veg fast food and snacks.','photo':url_for('static', filename='img/spice_grill.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.4,'price':95},
+#     {'id':204,'name':'Thali Mix','description':'Mixed veg & non-veg thalis.','photo':url_for('static', filename='img/thali_mix.jpg'),'cuisine_tags':'North Indian','avg_rating':4.7,'price':110},
+#     {'id':205,'name':'Desi Tandoor','description':'Tandoori chicken & paneer dishes.','photo':url_for('static', filename='img/desi_tandoor.jpg'),'cuisine_tags':'North Indian','avg_rating':4.6,'price':115},
+#     {'id':206,'name':'Food Junction','description':'Mixed meals, snacks & fast food.','photo':url_for('static', filename='img/food_junction.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.3,'price':90},
+#     {'id':207,'name':'Curry & Grill','description':'Veg & Non-Veg curries and grills.','photo':url_for('static', filename='img/curry_grill.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':120},
+#     {'id':208,'name':'Mixed Thali Hub','description':'Thalis for everyone.','photo':url_for('static', filename='img/mixed_thali_hub.jpg'),'cuisine_tags':'North Indian','avg_rating':4.6,'price':110},
+#     {'id':209,'name':'Tandoori Mix','description':'Veg & Non-Veg tandoori dishes.','photo':url_for('static', filename='img/tandoori_mix.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':130},
+#     {'id':210,'name':'Grill House Mix','description':'Mixed fast food & grills.','photo':url_for('static', filename='img/grill_house_mix.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.4,'price':100},
+#     {'id':211,'name':'Biryani Mix','description':'Veg & Non-Veg biryanis.','photo':url_for('static', filename='img/biryani_mix.jpg'),'cuisine_tags':'North Indian','avg_rating':4.5,'price':120},
+#     {'id':212,'name':'Snack Mix','description':'Veg & Non-Veg snacks and fast food.','photo':url_for('static', filename='img/snack_mix.jpg'),'cuisine_tags':'Fast Food','avg_rating':4.3,'price':80} -->

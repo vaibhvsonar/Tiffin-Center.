@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order - {{ mess.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .order-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: #666;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: #000;
+        }
+        h1 {
+            color: #222;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff5f6d;
+            box-shadow: 0 0 0 3px rgba(255, 95, 109, 0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .delivery-options,
+        .payment-type-options,
+        .payment-method-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .delivery-option,
+        .payment-type-option,
+        .payment-method-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .delivery-option:hover,
+        .payment-type-option:hover,
+        .payment-method-option:hover {
+            border-color: #ff5f6d;
+            background: #fff5f7;
+        }
+        .delivery-option input[type="radio"],
+        .payment-type-option input[type="radio"],
+        .payment-method-option input[type="radio"] {
+            display: none;
+        }
+        .delivery-option.selected,
+        .payment-type-option.selected,
+        .payment-method-option.selected {
+            border-color: #ff5f6d;
+            background: #fff5f7;
+        }
+        .address-section {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .address-section.show {
+            display: block;
+        }
+        .payment-details-section {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .payment-details-section.show {
+            display: block;
+        }
+        .order-summary {
+            background: linear-gradient(135deg, #f9f9f9, #f0f0f0);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px solid #e0e0e0;
+        }
+        .order-summary h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+        .total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff5f6d;
+            border-top: 3px solid #ff5f6d;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 95, 109, 0.3);
+        }
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+            margin: 30px 0;
+        }
+        .info-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+        .tracking-preview {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        .tracking-preview h4 {
+            margin: 0 0 10px 0;
+            color: #1976d2;
+        }
+        .tracking-preview p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="order-container">
+        <a href="/mess/{{ mess.id }}" class="back-link">← Back to {{ mess.name }}</a>
+        <h1>🍽️ Place Your Order</h1>
+        
+        <form id="orderForm" method="POST" action="/order/place" onsubmit="return prepareItemsJson()">
+            <input type="hidden" name="mess_id" value="{{ mess.id }}">
+            <input type="hidden" name="items_json" id="items_json">
+            
+            <!-- User Info -->
+            <div class="form-group">
+                <label for="user">Your Name *</label>
+                <input type="text" id="user" name="user" required placeholder="Enter your full name">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email (Optional)</label>
+                <input type="email" id="email" name="email" placeholder="your.email@example.com">
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <!-- Menu Selection -->
+            <div class="form-group">
+                <label>Select Items *</label>
+                <div id="menuList">
+                    {% for item in menu %}
+                    <div class="checkbox-group">
+                        <input type="checkbox" class="menu-check" data-name="{{ item.item }}" data-price="{{ item.price }}" onchange="updateSummary()">
+                        <label>{{ item.item }} — ₹{{ item.price }}</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()" style="width:80px; margin-left:10px;">
+                    </div>
+                    {% endfor %}
+                </div>
+                <small style="color:#666;">Use checkboxes to select multiple items</small>
+            </div>
+            
+            
+            
+            <div class="section-divider"></div>
+            
+            <!-- Delivery Type -->
+            <div class="form-group">
+                <label>Delivery Type *</label>
+                <div class="delivery-options">
+                    <div class="delivery-option" onclick="selectDelivery('home delivery')">
+                        <input type="radio" name="delivery_type" value="home delivery" id="del_home" required>
+                        <label for="del_home">🏠 Home Delivery</label>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('takeaway')">
+                        <input type="radio" name="delivery_type" value="takeaway" id="del_takeaway">
+                        <label for="del_takeaway">📦 Takeaway</label>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('dine-in')">
+                        <input type="radio" name="delivery_type" value="dine-in" id="del_dinein">
+                        <label for="del_dinein">🍽️ Dine-in</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Delivery Address (shown only for home delivery) -->
+            <div class="form-group">
+                <div id="addressSection" class="address-section">
+                    <label for="delivery_address">Delivery Address *</label>
+                    <textarea id="delivery_address" name="delivery_address" rows="3" placeholder="House/Flat No., Building Name, Street">{% if default_address %}{{ default_address.address_line1 }} {{ default_address.address_line2 }}{% endif %}</textarea>
+                    <div class="form-row" style="margin-top: 10px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" name="city" placeholder="City" required value="{% if default_address %}{{ default_address.city }}{% endif %}">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" name="pincode" placeholder="Pincode" required pattern="[0-9]{6}" value="{% if default_address %}{{ default_address.pincode }}{% endif %}">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
+                        <input type="text" name="landmark" placeholder="Landmark (Optional)">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <!-- Payment Type -->
+            <div class="form-group">
+                <label>Payment Type *</label>
+                <div class="payment-type-options">
+                    <div class="payment-type-option" onclick="selectPaymentType('prepaid')">
+                        <input type="radio" name="payment_type" value="prepaid" id="paytype_prepaid" required>
+                        <label for="paytype_prepaid">💳 Prepaid</label>
+                    </div>
+                    <div class="payment-type-option" onclick="selectPaymentType('postpaid')">
+                        <input type="radio" name="payment_type" value="postpaid" id="paytype_postpaid">
+                        <label for="paytype_postpaid">💰 Postpaid</label>
+                    </div>
+                </div>
+                <small style="color: #666; margin-top: 5px; display: block;">Prepaid: Pay now | Postpaid: Pay later (COD)</small>
+            </div>
+            
+            <!-- Payment Method (shown only for prepaid) -->
+            <div class="form-group" id="paymentMethodSection" style="display: none;">
+                <label>Payment Method *</label>
+                <div class="payment-method-options">
+                    {% if 'online payment' in (mess.features or '')|lower %}
+                    <div class="payment-method-option" onclick="selectPaymentMethod('card')">
+                        <input type="radio" name="payment_method" value="card" id="paymethod_card">
+                        <label for="paymethod_card">💳 Card</label>
+                    </div>
+                    <div class="payment-method-option" onclick="selectPaymentMethod('upi')">
+                        <input type="radio" name="payment_method" value="upi" id="paymethod_upi">
+                        <label for="paymethod_upi">📱 UPI</label>
+                    </div>
+                    <div class="payment-method-option" onclick="selectPaymentMethod('wallet')">
+                        <input type="radio" name="payment_method" value="wallet" id="paymethod_wallet">
+                        <label for="paymethod_wallet">💼 Wallet</label>
+                    </div>
+                    <div class="payment-method-option" onclick="selectPaymentMethod('netbanking')">
+                        <input type="radio" name="payment_method" value="netbanking" id="paymethod_netbanking">
+                        <label for="paymethod_netbanking">🏦 Net Banking</label>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Payment Details (shown when payment method selected) -->
+                <div id="paymentDetailsSection" class="payment-details-section">
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label for="card_number">Card/UPI Number</label>
+                        <input type="text" id="card_number" name="card_number" placeholder="Enter card or UPI ID" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="expiry">Expiry (MM/YY)</label>
+                            <input type="text" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" name="cvv" placeholder="CVV" maxlength="4">
+                        </div>
+                    </div>
+                    <small style="color: #666; display: block; margin-top: 5px;">🔒 Secure payment - Demo mode</small>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <!-- Bulk Order -->
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="is_bulk_order" name="is_bulk_order" value="1" onchange="updatePrice()">
+                    <label for="is_bulk_order">This is a bulk order (10+ items) <span class="info-badge">Discount Available</span></label>
+                </div>
+            </div>
+            
+            <!-- Special Instructions -->
+            <div class="form-group">
+                <label for="special_instructions">Special Instructions</label>
+                <textarea id="special_instructions" name="special_instructions" rows="3" placeholder="Any special requests, dietary restrictions, or delivery instructions..."></textarea>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3>📋 Order Summary</h3>
+                <div class="summary-row">
+                    <span>Item:</span>
+                    <span id="summaryItem">-</span>
+                </div>
+                <div class="summary-row">
+                    <span>Quantity:</span>
+                    <span id="summaryQuantity">1</span>
+                </div>
+                <div class="summary-row">
+                    <span>Item Price:</span>
+                    <span id="summaryItemPrice">₹0</span>
+                </div>
+                <div class="summary-row" id="bulkDiscountRow" style="display: none;">
+                    <span>Bulk Discount (10%):</span>
+                    <span id="bulkDiscount" style="color: #28a745;">-₹0</span>
+                </div>
+                <div class="summary-row" id="deliveryChargeRow" style="display: none;">
+                    <span>Delivery Charge:</span>
+                    <span id="deliveryCharge">₹0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount:</span>
+                    <span id="summaryTotal">₹0</span>
+                </div>
+            </div>
+            
+            <!-- Order Tracking Preview -->
+            <div class="tracking-preview">
+                <h4>📦 Order Tracking</h4>
+                <p>After placing your order, you'll receive:</p>
+                <p>✅ Order confirmation with tracking ID</p>
+                <p>✅ Real-time order status updates</p>
+                <p>✅ Delivery notifications</p>
+                <p>✅ Payment confirmation (if prepaid)</p>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">Place Order & Continue</button>
+        </form>
+    </div>
+    
+    <script>
+        function selectDelivery(type) {
+            document.querySelectorAll('.delivery-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('del_' + type.replace(' ', '_')).checked = true;
+            
+            const addressSection = document.getElementById('addressSection');
+            const deliveryChargeRow = document.getElementById('deliveryChargeRow');
+            
+            if (type === 'home delivery') {
+                addressSection.classList.add('show');
+                document.getElementById('delivery_address').required = true;
+                deliveryChargeRow.style.display = 'flex';
+                updatePrice();
+            } else {
+                addressSection.classList.remove('show');
+                document.getElementById('delivery_address').required = false;
+                deliveryChargeRow.style.display = 'none';
+                updatePrice();
+            }
+        }
+        
+        function selectPaymentType(type) {
+            document.querySelectorAll('.payment-type-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('paytype_' + type).checked = true;
+            
+            const paymentMethodSection = document.getElementById('paymentMethodSection');
+            const paymentDetailsSection = document.getElementById('paymentDetailsSection');
+            
+            if (type === 'prepaid') {
+                paymentMethodSection.style.display = 'block';
+            } else {
+                paymentMethodSection.style.display = 'none';
+                paymentDetailsSection.classList.remove('show');
+                // Clear payment method selection for postpaid (will use COD)
+                document.querySelectorAll('input[name="payment_method"]').forEach(radio => radio.checked = false);
+                // Create hidden input for COD if it doesn't exist
+                if (!document.querySelector('input[name="payment_method"][value="cash on delivery"]')) {
+                    const codInput = document.createElement('input');
+                    codInput.type = 'hidden';
+                    codInput.name = 'payment_method';
+                    codInput.value = 'cash on delivery';
+                    document.getElementById('orderForm').appendChild(codInput);
+                }
+            }
+        }
+        
+        function selectPaymentMethod(method) {
+            document.querySelectorAll('.payment-method-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('paymethod_' + method).checked = true;
+            
+            const paymentDetailsSection = document.getElementById('paymentDetailsSection');
+            paymentDetailsSection.classList.add('show');
+            
+            // Update required fields based on method
+            const cardNumber = document.getElementById('card_number');
+            const expiry = document.getElementById('expiry');
+            const cvv = document.getElementById('cvv');
+            
+            if (method === 'upi') {
+                cardNumber.placeholder = 'Enter UPI ID (e.g., yourname@paytm)';
+                expiry.required = false;
+                cvv.required = false;
+            } else if (method === 'wallet') {
+                cardNumber.placeholder = 'Enter Wallet Number';
+                expiry.required = false;
+                cvv.required = false;
+            } else if (method === 'netbanking') {
+                cardNumber.placeholder = 'Enter Account Number';
+                expiry.required = false;
+                cvv.required = false;
+            } else {
+                cardNumber.placeholder = 'Enter Card Number';
+                expiry.required = true;
+                cvv.required = true;
+            }
+        }
+        
+        function updatePrice() {
+            const itemSelect = document.getElementById('item');
+            const quantityInput = document.getElementById('quantity');
+            const selectedOption = itemSelect.options[itemSelect.selectedIndex];
+            const isBulk = document.getElementById('is_bulk_order').checked;
+            const deliveryType = document.querySelector('input[name="delivery_type"]:checked');
+            
+            if (selectedOption.value) {
+                const price = parseFloat(selectedOption.dataset.price) || 0;
+                const quantity = parseInt(quantityInput.value) || 1;
+                let subtotal = price * quantity;
+                
+                // Apply bulk discount (10%)
+                let discount = 0;
+                if (isBulk && quantity >= 10) {
+                    discount = subtotal * 0.1;
+                    document.getElementById('bulkDiscountRow').style.display = 'flex';
+                    document.getElementById('bulkDiscount').textContent = '-₹' + discount.toFixed(2);
+                } else {
+                    document.getElementById('bulkDiscountRow').style.display = 'none';
+                }
+                
+                // Delivery charge (₹30 for home delivery)
+                let deliveryCharge = 0;
+                if (deliveryType && deliveryType.value === 'home delivery') {
+                    deliveryCharge = 30;
+                    document.getElementById('deliveryChargeRow').style.display = 'flex';
+                    document.getElementById('deliveryCharge').textContent = '₹' + deliveryCharge;
+                } else {
+                    document.getElementById('deliveryChargeRow').style.display = 'none';
+                }
+                
+                const total = subtotal - discount + deliveryCharge;
+                
+                document.getElementById('summaryItem').textContent = selectedOption.textContent.split(' —')[0];
+                document.getElementById('summaryQuantity').textContent = quantity;
+                document.getElementById('summaryItemPrice').textContent = '₹' + price;
+                document.getElementById('summaryTotal').textContent = '₹' + total.toFixed(2);
+            } else {
+                document.getElementById('summaryItem').textContent = '-';
+                document.getElementById('summaryQuantity').textContent = '1';
+                document.getElementById('summaryItemPrice').textContent = '₹0';
+                document.getElementById('summaryTotal').textContent = '₹0';
+            }
+        }
+        
+        // Form validation
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            const paymentType = document.querySelector('input[name="payment_type"]:checked');
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked');
+            
+            if (paymentType && paymentType.value === 'prepaid' && !paymentMethod) {
+                e.preventDefault();
+                alert('Please select a payment method for prepaid payment');
+                return false;
+            }
+            
+            // Ensure payment type is set (default to postpaid if not selected)
+            if (!paymentType) {
+                const postpaidInput = document.createElement('input');
+                postpaidInput.type = 'hidden';
+                postpaidInput.name = 'payment_type';
+                postpaidInput.value = 'postpaid';
+                this.appendChild(postpaidInput);
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+        });
+        
+        // Format card number
+        document.getElementById('card_number')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            if (value.length > 0 && !isNaN(value)) {
+                value = value.match(/.{1,4}/g)?.join(' ') || value;
+                e.target.value = value;
+            }
+        });
+        
+        // Format expiry date
+        document.getElementById('expiry')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+        
+        function updateSummary() {
+            const checks = document.querySelectorAll('.menu-check');
+            let subtotal = 0, quantityTotal = 0;
+            checks.forEach(chk => {
+                const group = chk.closest('.checkbox-group');
+                const qty = parseInt(group.querySelector('.qty-input').value) || 1;
+                if (chk.checked) {
+                    const price = parseFloat(chk.dataset.price) || 0;
+                    subtotal += price * qty;
+                    quantityTotal += qty;
+                }
+            });
+            const isBulk = document.getElementById('is_bulk_order').checked;
+            let discount = 0;
+            if (isBulk && quantityTotal >= 10) {
+                discount = subtotal * 0.1;
+                document.getElementById('bulkDiscountRow').style.display = 'flex';
+                document.getElementById('bulkDiscount').textContent = '-₹' + discount.toFixed(2);
+            } else {
+                document.getElementById('bulkDiscountRow').style.display = 'none';
+            }
+            const deliveryType = document.querySelector('input[name="delivery_type"]:checked');
+            let deliveryCharge = 0;
+            if (deliveryType && deliveryType.value === 'home delivery') {
+                deliveryCharge = 30;
+                document.getElementById('deliveryChargeRow').style.display = 'flex';
+                document.getElementById('deliveryCharge').textContent = '₹' + deliveryCharge;
+            } else {
+                document.getElementById('deliveryChargeRow').style.display = 'none';
+            }
+            const total = subtotal - discount + deliveryCharge;
+            document.getElementById('summaryItem').textContent = quantityTotal > 1 ? 'Multiple items' : (quantityTotal === 1 ? 'Single item' : '-');
+            document.getElementById('summaryQuantity').textContent = quantityTotal;
+            document.getElementById('summaryItemPrice').textContent = '₹' + subtotal.toFixed(2);
+            document.getElementById('summaryTotal').textContent = '₹' + total.toFixed(2);
+        }
+        function prepareItemsJson() {
+            const checks = document.querySelectorAll('.menu-check');
+            const items = [];
+            checks.forEach(chk => {
+                if (chk.checked) {
+                    const group = chk.closest('.checkbox-group');
+                    const qty = parseInt(group.querySelector('.qty-input').value) || 1;
+                    items.push({ item: chk.dataset.name, quantity: qty, price: parseFloat(chk.dataset.price) || 0 });
+                }
+            });
+            if (items.length === 0) {
+                alert('Please select at least one item');
+                return false;
+            }
+            document.getElementById('items_json').value = JSON.stringify(items);
+            return true;
+        }
+        // Initialize
+        updateSummary();
+    </script>
+</body>
+</html>

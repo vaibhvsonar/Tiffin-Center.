@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - {{ mess.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <style>
+        .subscription-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff5f6d;
+            box-shadow: 0 0 0 3px rgba(255, 95, 109, 0.1);
+        }
+        .plan-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .plan-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .plan-option:hover {
+            border-color: #ff5f6d;
+            background: #fff5f7;
+        }
+        .plan-option input[type="radio"] {
+            display: none;
+        }
+        .plan-option.selected {
+            border-color: #ff5f6d;
+            background: #fff5f7;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="subscription-container">
+        <a href="/mess/{{ mess.id }}" style="text-decoration: none; color: #666;">← Back to {{ mess.name }}</a>
+        <h1>Subscribe to {{ mess.name }}</h1>
+        
+        <form method="POST" action="/subscription/create">
+            <input type="hidden" name="mess_id" value="{{ mess.id }}">
+            
+            <div class="form-group">
+                <label for="user">Your Name *</label>
+                <input type="text" id="user" name="user" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Plan Type *</label>
+                <div class="plan-options">
+                    <div class="plan-option" onclick="selectPlan('daily')">
+                        <input type="radio" name="plan_type" value="daily" id="plan_daily" required>
+                        <label for="plan_daily">📅 Daily</label>
+                    </div>
+                    <div class="plan-option" onclick="selectPlan('weekly')">
+                        <input type="radio" name="plan_type" value="weekly" id="plan_weekly">
+                        <label for="plan_weekly">📆 Weekly</label>
+                    </div>
+                    <div class="plan-option" onclick="selectPlan('monthly')">
+                        <input type="radio" name="plan_type" value="monthly" id="plan_monthly">
+                        <label for="plan_monthly">🗓️ Monthly</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="meal_type">Meal Type *</label>
+                <select id="meal_type" name="meal_type" required>
+                    <option value="lunch">🍽️ Lunch</option>
+                    <option value="dinner">🌙 Dinner</option>
+                    <option value="both">🍽️ Both Lunch & Dinner</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="start_date">Start Date *</label>
+                <input type="date" id="start_date" name="start_date" required min="{{ today }}">
+            </div>
+            
+            <button type="submit" class="btn-submit">Subscribe</button>
+        </form>
+    </div>
+    
+    <script>
+        function selectPlan(type) {
+            document.querySelectorAll('.plan-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('plan_' + type).checked = true;
+        }
+        
+        // Set minimum date to today
+        document.getElementById('start_date').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
+
